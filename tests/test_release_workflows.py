@@ -285,5 +285,5 @@ def test_linux_bundle_starts_on_debian_12_before_packaging():
 def test_js_syntax_check_covers_all_tracked_js_files():
     source = (WORKFLOWS / "ci.yml").read_text()
     quality = job(source, "quality")
-    assert "git ls-files -z '*.js' '*.mjd' '*.cjs' | xargs -0 -n 1 node --check"
+    assert "git ls-files -z '*.js' '*.mjs' '*.cjs' | xargs -0 -n 1 node --check" in quality
     assert "node --check" in quality
